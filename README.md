@@ -1,111 +1,45 @@
-# AEB
+<a href="https://github.com/aliengineering-byte/data-center-cooling/tree/main/rack-cooling-loop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rack-dark.svg"><img src="assets/rack-light.svg" width="100%" alt="Ali Tavakoli. Heat transfer and fluid flow. Animated drawing of a server rack with 64 liquid-cooled chips: the pump fails, the hottest chip goes from 77 to 89 °C, and the backup pump starts after two seconds."></picture></a>
 
-### Reliable engines. Inspectable workflows.
+<sub>[A rack with 64 liquid-cooled chips](https://github.com/aliengineering-byte/data-center-cooling/tree/main/rack-cooling-loop), simulated and shown in real time. The pump fails, and the backup has to start before the chips pass 95 °C.</sub>
 
-Route work, control changes, recover from failures, and inspect the result.
+I work on heat transfer and fluid flow, in the lab and in simulation: cooling of chips and data centers, thermal energy storage, turbulence and water.
 
-**[Choose an engine](#choose-an-engine)** · **[See a real proof workflow](https://aliengineering-byte.github.io/agenttx/)** · **[Engineering notes](PORTFOLIO_EVIDENCE.md)**
+I am a mechanical engineer by training, first in a class of 116, and now a graduate student in Civil and Environmental Engineering at Rutgers University. There I study how turbulent water shapes melting ice. I have published six journal papers, cited about 180 times. In 2025–26 I also helped to design, weld and assemble the steel bridge of the Rutgers student team.
 
-AEB builds independently usable tools for developers and researchers working with agents,
-software, and computational workflows. Each engine has a specific responsibility and a
-bounded contract. Use one on its own, or compose the public interfaces a task actually needs.
+[LinkedIn](https://www.linkedin.com/in/ali-tavakoli-9a8627182) · [Google Scholar](https://scholar.google.com/citations?user=8afsjxkAAAAJ)
 
-Domain-specific models and student-facing interfaces belong in separate applications — not
-inside the execution, routing, transaction, or verification engines.
+## Projects
 
-## Choose an engine
+<a href="https://github.com/aliengineering-byte/data-center-cooling/tree/main/data-hall-plant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/data-hall-dark.svg"><img src="assets/data-hall-light.svg" width="418" alt="Cooling plant of a data hall with 1 MW of servers. Electricity for cooling in a year: 2,418 MWh with 45 °F water, 2,088 MWh with 66 °F water, 1,152 MWh with free cooling and 915 MWh with all units on, 62% less."></picture></a> <a href="https://github.com/aliengineering-byte/data-center-cooling/tree/main/rack-cooling-loop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chip-dark.svg"><img src="assets/chip-light.svg" width="418" alt="Temperature map of a 1 kW chip on a cold plate. Coolant enters at 40 °C and leaves at 45 °C. The hottest point is at 71 °C."></picture></a>
+<a href="https://github.com/aliengineering-byte/data-center-cooling/tree/main/cold-plate-test-bench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bench-dark.svg"><img src="assets/bench-light.svg" width="418" alt="Cold plate test on a simulated bench: chip and coolant temperature during five flows, a power step and a pump failure."></picture></a> <a href="https://github.com/NVIDIA/physicsnemo/pull/2506"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/physicsnemo-dark.svg"><img src="assets/physicsnemo-light.svg" width="418" alt="Pull request to NVIDIA PhysicsNeMo: share of samples where the loss reacts to missing water. New loss 85% to 99%, old loss 5% to 43%."></picture></a>
 
-| You need to… | Engine | Its responsibility |
-| --- | --- | --- |
-| Route work under explicit constraints and recover bounded multi-step execution | **[GaugeMesh](https://github.com/aliengineering-byte/gaugemesh)** | Capability routing, durable Tasks/Runs, persisted state, and explicit reconciliation |
-| Inspect, accept, or roll back supported coding-agent changes | **[AgentTX](https://github.com/aliengineering-byte/agenttx)** | Repository transactions, declared validation gates, and inspectable proof packs |
-| Reproduce MCP failures and retain a regression | **[ResiliReplay](https://github.com/aliengineering-byte/resilireplay)** | Controlled fault injection, bounded recovery evidence, replay, and generated tests |
-| Evaluate explicit claims before continuing a model workflow | **[VerifAxis](https://github.com/aliengineering-byte/verifaxis)** | Verifier-conditioned recurrence, stopping decisions, and evidence inspection |
-| Preserve a qualitative transition in a user-provided simulation | **[PhaseProbe](https://github.com/aliengineering-byte/phaseprobe)** | Bounded transition discovery, replayable fixtures, and generated regression tests |
+The first three are in [data-center-cooling](https://github.com/aliengineering-byte/data-center-cooling), each with code, results and a short report. The fourth is one of two open pull requests to NVIDIA's [PhysicsNeMo](https://github.com/NVIDIA/physicsnemo): [#2506](https://github.com/NVIDIA/physicsnemo/pull/2506) gives its flood model a loss that closes the water balance, and [#2462](https://github.com/NVIDIA/physicsnemo/pull/2462) lines up the training data with the forecast.
 
-**Independent release proof:** [ResiliReplay Action Smoke](https://github.com/aliengineering-byte/resilireplay-action-smoke)
-checks the released ResiliReplay Action from a separate consumer repository. It is evidence
-infrastructure, not another required runtime or a competing application.
+## What I use
 
-## Compose responsibilities, not a mandatory stack
+**Heat and flow:** OpenFOAM, Ansys Fluent, COMSOL, EnergyPlus<br>
+**Structures and drawings:** Abaqus, SolidWorks, AutoCAD, Revit<br>
+**Water:** HEC-RAS, HEC-HMS, EPA SWMM<br>
+**Data and control:** MATLAB, Simulink, Python, PyTorch<br>
+**In the shop:** welding, drilling, grinding, 3D printing
 
-```text
-Application / agent / client
-        |
-        +-- Route and execute ........ GaugeMesh
-        +-- Control repository edits . AgentTX
-        +-- Test failure and recovery  ResiliReplay
-        +-- Evaluate explicit claims . VerifAxis
-        +-- Preserve transitions ..... PhaseProbe
+## Papers
 
-Released artifacts ................. independent downstream checks
-```
+- [Physics-based modelling and data-driven optimisation of a latent heat thermal energy storage system with corrugated fins](https://doi.org/10.1016/j.renene.2023.119200). *Renewable Energy*, 2023
+- [Using internal sinusoidal fins and phase change material for performance enhancement of thermal energy storage systems](https://doi.org/10.1016/j.renene.2023.01.074). *Renewable Energy*, 2023
+- [Numerical simulation of free surface water waves around wavy hydrofoils](https://doi.org/10.1115/1.4063078). *Journal of Fluids Engineering*, 2024
+- [Transient thermal impedance of direct-to-chip cold-plate chains](https://doi.org/10.2139/ssrn.7655863). Preprint, 2026
 
-These are optional interfaces, not a fixed pipeline. Files, documented CLIs, and supported
-protocols connect components; importing every engine or installing the entire portfolio is
-not required. A specialized application owns its subject-matter rules and user experience.
+The others are on [Google Scholar](https://scholar.google.com/citations?user=8afsjxkAAAAJ).
 
-## Start with something you can inspect
+## Open source tools
 
-**Changing code with an agent?** Start with the
-[AgentTX workflow and proof gallery](https://aliengineering-byte.github.io/agenttx/).
-The gallery shows declared validators rejecting a test-weakening change and the resulting
-transaction record. It is not a general detector of every unsafe edit.
+| Tool | What it does |
+|---|---|
+| [PhaseProbe](https://github.com/aliengineering-byte/phaseprobe) | Finds the point where a simulation changes its behavior and turns it into a test |
+| [GaugeMesh](https://github.com/aliengineering-byte/gaugemesh) | Routes requests to models and tools under fixed rules and explains each choice |
+| [AgentTX](https://github.com/aliengineering-byte/agenttx) | Lets you inspect, keep or undo what a coding agent changed in a repository |
+| [ResiliReplay](https://github.com/aliengineering-byte/resilireplay) | Makes MCP servers fail on purpose and checks that they recover |
+| [VerifAxis](https://github.com/aliengineering-byte/verifaxis) | Lets a language model revise an answer until a checker accepts it or the budget ends |
 
-**Building an MCP integration?** Use the
-[ResiliReplay quickstart](https://github.com/aliengineering-byte/resilireplay)
-to exercise the documented failure/recovery path and inspect its artifacts.
-
-**Need restartable execution?** Read
-[GaugeMesh's public interfaces and limits](https://github.com/aliengineering-byte/gaugemesh)
-and choose a supported Task or Run path.
-
-## A real proof workflow
-
-```bash
-agenttx proof --validator '["npm","test"]' -- codex exec "fix the failing test without weakening it"
-```
-
-[![Real AgentTX Proof Card: a weakened test was rejected and rolled back](https://aliengineering-byte.github.io/agenttx/agent-cheated/proof-card.svg)](https://aliengineering-byte.github.io/agenttx/agent-cheated/proof.html)
-
-The [three-case proof gallery](https://aliengineering-byte.github.io/agenttx/)
-shows a declared policy accepting a supported change and rejecting a weakened test.
-Inspect the receipt and declared gates; this is bounded transaction evidence, not
-proof that every possible bad edit or external side effect is detected.
-
-[Portfolio engineering evidence](PORTFOLIO_EVIDENCE.md) is a historical record of
-the observations made at the recorded dates, not a current cross-project version inventory.
-
-## Public releases and documentation
-
-| Project | Releases | Usage and boundaries |
-| --- | --- | --- |
-| GaugeMesh | [GitHub releases](https://github.com/aliengineering-byte/gaugemesh/releases) | [README](https://github.com/aliengineering-byte/gaugemesh#readme) |
-| AgentTX | [GitHub releases](https://github.com/aliengineering-byte/agenttx/releases) | [README](https://github.com/aliengineering-byte/agenttx#readme) |
-| ResiliReplay | [GitHub releases](https://github.com/aliengineering-byte/resilireplay/releases) | [README](https://github.com/aliengineering-byte/resilireplay#readme) |
-| VerifAxis | [GitHub releases](https://github.com/aliengineering-byte/verifaxis/releases) | [README](https://github.com/aliengineering-byte/verifaxis#readme) |
-| PhaseProbe | [GitHub releases](https://github.com/aliengineering-byte/phaseprobe/releases) | [README](https://github.com/aliengineering-byte/phaseprobe#readme) |
-
-Use the chosen release's exact installation instructions, supported platform, and versioned
-contract. Availability of an artifact does not imply production readiness or support for
-an untested platform. Preview and research status remain visible in the project releases.
-
-## What the evidence means
-
-Execution, artifact integrity, policy acceptance, and independent numerical checks answer
-different questions. A successful run is not automatically a correct model or a safe design.
-
-AgentTX is not an operating-system sandbox and cannot undo arbitrary external side effects.
-GaugeMesh's recovery and cancellation guarantees are bounded by its documented execution
-surface. Hashes and unsigned receipts are not producer authentication. VerifAxis depends on
-the scope and quality of its verifiers; PhaseProbe depends on the supplied observable and
-predicate. Exercise effectful targets only with explicit authorization.
-
-## Help improve an engine
-
-Report a reproducible failure, unclear quickstart, or real compatibility result in the
-relevant repository. Share only sanitized examples — never credentials, private prompts,
-research data, or proprietary files.
-
-Useful tools earn support through use. Feedback and repository stars are voluntary; they
-are never required to install, run, or verify a result.
+[More about these tools](AEB.md)
